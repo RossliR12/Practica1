@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍦 Sistema de Ventas - Heladería</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffccd5, #ffb6c1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+        }
+        
+        /* Pantalla de Login */
+        #login-screen {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .login-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #ff4757;
+        }
+        
+        /* Sistema Principal */
+        #main-system {
+            display: none;
+            padding: 20px;
+        }
+        
+        .header {
+            background: #ff6b81;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        
+        .producto {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .producto img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .carrito {
+            background: #f1f2f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 15px;
+        }
+        
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn-pagar {
+            background: #2ed573;
+        }
+        
+        .btn-cancelar {
+            background: #ff4757;
+        }
+        
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .error {
+            background: #ffcccc;
+            color: #ff0000;
+        }
+        
+        .success {
+            background: #ccffcc;
+            color: #008000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de Login -->
+        <div id="login-screen">
+            <h1>🍦 Heladería "El Paraíso"</h1>
+            <p>Sistema de Gestión de Ventas</p>
+            <div class="login-form">
+                <h2>Acceso al Sistema</h2>
+                <input type="password" id="password" placeholder="Ingrese contraseña" onkeypress="handleEnter(event)">
+                <br>
+                <button onclick="login()">Ingresar</button>
+                <p style="color: #666; margin-top: 15px; font-size: 12px;">
+                    Contraseña: 1234
+                </p>
+            </div>
+        </div>
+
+        <!-- Sistema Principal -->
+        <div id="main-system">
+            <div class="header">
+                <h1>🍦 Sistema de Ventas - Heladería</h1>
+                <button onclick="logout()" style="background: #ff4757; margin-top: 10px;">Cerrar Sesión</button>
+            </div>
+
+            <div class="productos-grid">
+                <div class="producto" onclick="agregarProducto('Cono Simple', 15.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmZmZkZCIgc3Ryb2tlPSIjY2NjIi8+PHBhdGggZD0iTTMwIDcwIEw3MCA3MCBMNTAgMzAgWiIgZmlsbD0iI2ZmZDc2NSIvPjwvc3ZnPg==" alt="Cono Simple">
+                    <h3>Cono Simple</h3>
+                    <p>Q15.00</p>
+                </div>
+                
+                <div class="producto" onclick="agregarProducto('Cono Doble', 25.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjI1IiByPSIyMCIgZmlsbD0iI2ZmZmZkZCIgc3Ryb2tlPSIjY2NjIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI0NSIgcj0iMjAiIGZpbGw9IiNmZmZmZGQiIHN0cm9rZT0iI2NjYyIvPjxwYXRoIGQ9Ik0zMCA4MCBMNzAgODAgTDUwIDMwIFoiIGZpbGw9IiNmZmQ3NjUiLz48L3N2Zz4=" alt="Cono Doble">
+                    <h3>Cono Doble</h3>
+                    <p>Q25.00</p>
+                </div>
+                
+                <div class="producto" onclick="agregarProducto('Sundae Chocolate', 30.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIyMCIgeT0iNDAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzhBNEUxQyIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzAiIHI9IjIwIiBmaWxsPSIjZmZmZmRkIiBzdHJva2U9IiNjY2MiLz48L3N2Zz4=" alt="Sundae">
+                    <h3>Sundae Chocolate</h3>
+                    <p>Q30.00</p>
+                </div>
+                
+                <div class="producto" onclick="agregarProducto('Batido', 22.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZmZkZCIgc3Ryb2tlPSIjY2NjIi8+PHBhdGggZD0iTTQwIDMwIEw2MCAzMCBMNTUgNTAgTCA0NSA1MCBaIiBmaWxsPSIjZmZkNzY1Ii8+PC9zdmc+" alt="Batido">
+                    <h3>Batido</h3>
+                    <p>Q22.00</p>
+                </div>
+                
+                <div class="producto" onclick="agregarProducto('Paleta', 12.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIzMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI2MCIgZmlsbD0iI2ZmZmZkZCIgc3Ryb2tlPSIjY2NjIi8+PHJlY3QgeD0iNDAiIHk9IjgwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTUiIGZpbGw9IiNmZmQ3NjUiLz48L3N2Zz4=" alt="Paleta">
+                    <h3>Paleta</h3>
+                    <p>Q12.00</p>
+                </div>
+                
+                <div class="producto" onclick="agregarProducto('Copa Familiar', 45.00)">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjM1IiByPSIzMCIgZmlsbD0iI2ZmZmZkZCIgc3Ryb2tlPSIjY2NjIi8+PHJlY3QgeD0iMzUiIHk9IjY1IiB3aWR0aD0iMzAiIGhlaWdodD0iNSIgZmlsbD0iI2ZmZDc2NSIvPjwvc3ZnPg==" alt="Copa">
+                    <h3>Copa Familiar</h3>
+                    <p>Q45.00</p>
+                </div>
+            </div>
+
+            <div class="carrito">
+                <h2>🛒 Carrito de Compras</h2>
+                <div id="carrito-items">
+                    <table id="tabla-carrito">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Subtotal</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="carrito-body">
+                            <!-- Los productos se agregarán aquí dinámicamente -->
+                        </tbody>
+                    </table>
+                    <div class="total" id="total-carrito">Total: Q0.00</div>
+                </div>
+
+                <div class="acciones">
+                    <button class="btn-cancelar" onclick="cancelarVenta()">❌ Cancelar Venta</button>
+                    <button class="btn-pagar" onclick="procesarPago()">💳 Procesar Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let carrito = [];
+        const CONTRASENA_CORRECTA = "1234";
+
+        // Función para manejar la tecla Enter en el login
+        function handleEnter(event) {
+            if (event.key === "Enter") {
+                login();
+            }
+        }
+
+        // Función de login
+        function login() {
+            const password = document.getElementById("password").value;
+            
+            if (password === CONTRASENA_CORRECTA) {
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("main-system").style.display = "block";
+                mostrarMensaje("success", "¡Bienvenido al sistema!");
+            } else {
+                mostrarMensaje("error", "Contraseña incorrecta. Intente nuevamente.");
+                document.getElementById("password").value = "";
+                document.getElementById("password").focus();
+            }
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            document.getElementById("main-system").style.display = "none";
+            document.getElementById("login-screen").style.display = "block";
+            document.getElementById("password").value = "";
+            cancelarVenta();
+        }
+
+        // Función para agregar producto al carrito
+        function agregarProducto(nombre, precio) {
+            const productoExistente = carrito.find(item => item.nombre === nombre);
+            
+            if (productoExistente) {
+                productoExistente.cantidad++;
+            } else {
+                carrito.push({
+                    nombre: nombre,
+                    precio: precio,
+                    cantidad: 1
+                });
+            }
+            
+            actualizarCarrito();
+        }
+
+        // Función para actualizar la visualización del carrito
+        function actualizarCarrito() {
+            const carritoBody = document.getElementById("carrito-body");
+            carritoBody.innerHTML = "";
+            
+            let total = 0;
+            
+            carrito.forEach((producto, index) => {
+                const subtotal = producto.precio * producto.cantidad;
+                total += subtotal;
+                
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${producto.nombre}</td>
+                    <td>
+                        <button onclick="modificarCantidad(${index}, -1)">-</button>
+                        ${producto.cantidad}
+                        <button onclick="modificarCantidad(${index}, 1)">+</button>
+                    </td>
+                    <td>Q${producto.precio.toFixed(2)}</td>
+                    <td>Q${subtotal.toFixed(2)}</td>
+                    <td><button onclick="eliminarProducto(${index})">❌</button></td>
+                `;
+                carritoBody.appendChild(fila);
+            });
+            
+            document.getElementById("total-carrito").textContent = `Total: Q${total.toFixed(2)}`;
+        }
+
+        // Función para modificar cantidad
+        function modificarCantidad(index, cambio) {
+            carrito[index].cantidad += cambio;
+            
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            
+            actualizarCarrito();
+        }
+
+        // Función para eliminar producto
+        function eliminarProducto(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+        }
+
+        // Función para cancelar venta
+        function cancelarVenta() {
+            carrito = [];
+            actualizarCarrito();
+            mostrarMensaje("success", "Venta cancelada correctamente");
+        }
+
+        // Función para procesar pago
+        function procesarPago() {
+            if (carrito.length === 0) {
+                mostrarMensaje("error", "No hay productos en el carrito");
+                return;
+            }
+            
+            const total = carrito.reduce((sum, producto) => sum + (producto.precio * producto.cantidad), 0);
+            
+            // Simular proceso de pago
+            mostrarMensaje("success", `¡Venta procesada exitosamente! Total: Q${total.toFixed(2)}`);
+            
+            // Guardar en localStorage (opcional)
+            guardarVenta();
+            
+            // Reiniciar carrito después de 2 segundos
+            setTimeout(() => {
+                carrito = [];
+                actualizarCarrito();
+            }, 2000);
+        }
+
+        // Función para guardar venta en localStorage
+        function guardarVenta() {
+            const venta = {
+                fecha: new Date().toLocaleString(),
+                productos: carrito,
+                total: carrito.reduce((sum, producto) => sum + (producto.precio * producto.cantidad), 0)
+            };
+            
+            // Obtener ventas existentes o inicializar array
+            const ventas = JSON.parse(localStorage.getItem("ventas_heladeria")) || [];
+            ventas.push(venta);
+            localStorage.setItem("ventas_heladeria", JSON.stringify(ventas));
+        }
+
+        // Función para mostrar mensajes
+        function mostrarMensaje(tipo, mensaje) {
+            // Crear elemento de mensaje
+            const messageDiv = document.createElement("div");
+            messageDiv.className = `message ${tipo}`;
+            messageDiv.textContent = mensaje;
+            
+            // Insertar al inicio del sistema principal
+            const mainSystem = document.getElementById("main-system");
+            mainSystem.insertBefore(messageDiv, mainSystem.firstChild);
+            
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 3000);
+        }
+
+        // Inicializar
+        document.getElementById("password").focus();
+    </script>
+</body>
+</html>
